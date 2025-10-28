@@ -1,10 +1,20 @@
 package usecase
 
+import (
+	"xvsp-back/internal/entity"
+
+	"github.com/google/uuid"
+)
+
 type Postgres interface {
-	GetUser()
-	GetUsers()
-	AddUser()
-	DeleteUser()
+	AddUser(user entity.User) error
+
+	GetUsers() []entity.User
+	GetUserByEmail(email string) entity.User
+	GetUserByToken(token uuid.UUID) entity.User
+
+	DeleteUserByEmail(email string) error
+	DeleteUserByToken(token uuid.UUID) error
 }
 
 type Logger interface {
@@ -22,7 +32,8 @@ type Logger interface {
 }
 
 type SettingFileChanger interface {
-	AddUser()
-	DeleteUser()
-	CommitChanges()
+	AddUser(user entity.User) error
+	DeleteUser(user entity.User) error
+	GetUsers() []entity.User
+	CommitChanges() error
 }

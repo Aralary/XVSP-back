@@ -5,5 +5,8 @@ type Config struct {
 }
 
 type Client struct {
-	
+}
+
+func New(conf Config) (*Client, error) {
+	return &Client{}, nil
 }
